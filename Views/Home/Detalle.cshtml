@@ -1,0 +1,42 @@
+@model Portal_Inmoviliario.Models.Inmueble
+
+@{
+    ViewData["Title"] = "Detalle del Inmueble";
+}
+
+<h2>@Model.Titulo</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Código:</dt>
+            <dd class="col-sm-8">@Model.Codigo</dd>
+            
+            <dt class="col-sm-4">Ciudad:</dt>
+            <dd class="col-sm-8">@Model.Ciudad</dd>
+            
+            <dt class="col-sm-4">Dirección:</dt>
+            <dd class="col-sm-8">@Model.Direccion</dd>
+            
+            <dt class="col-sm-4">Tipo:</dt>
+            <dd class="col-sm-8">@Model.Tipo</dd>
+            
+            <dt class="col-sm-4">Dormitorios:</dt>
+            <dd class="col-sm-8">@Model.Dormitorios</dd>
+            
+            <dt class="col-sm-4">Baños:</dt>
+            <dd class="col-sm-8">@Model.Banos</dd>
+            
+            <dt class="col-sm-4">Metros Cuadrados:</dt>
+            <dd class="col-sm-8">@Model.MetrosCuadrados m²</dd>
+            
+            <dt class="col-sm-4">Precio:</dt>
+            <dd class="col-sm-8 text-success fw-bold">$@Model.Precio.ToString("N0")</dd>
+        </dl>
+        
+        <div class="mt-4">
+            <a href="@Url.Action("Catalogo")" class="btn btn-secondary">← Volver al Catálogo</a>
+            <a href="@Url.Action("AgendarVisita", "Visitas", new { inmuebleId = Model.Id })" class="btn btn-primary">📅 Agendar Visita</a>
+        </div>
+    </div>
+</div>
