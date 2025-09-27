@@ -69,13 +69,19 @@ namespace Portal_Inmoviliario.Controllers
         }
 
         public async Task<IActionResult> Detalle(int id)
-        {
-            var inmueble = await _context.Inmuebles.FindAsync(id);
-            if (inmueble == null || !inmueble.Activo)
-                return NotFound();
-                
-            return View(inmueble);
-        }
+{
+    var inmueble = await _context.Inmuebles.FindAsync(id);
+    if (inmueble == null || !inmueble.Activo)
+        return NotFound();
+
+    // Verificar si tiene reserva activa
+    var tieneReservaActiva = await _context.Reservas
+        .AnyAsync(r => r.InmuebleId == id && r.FechaExpiracion > DateTime.Now);
+    
+    ViewBag.TieneReservaActiva = tieneReservaActiva;
+
+    return View(inmueble);
+}
 
         public IActionResult Privacy()
         {

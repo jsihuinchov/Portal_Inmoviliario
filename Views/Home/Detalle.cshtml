@@ -6,6 +6,42 @@
 
 <h2>@Model.Titulo</h2>
 
+<div class="mt-4">
+    <a href="@Url.Action("Index")" class="btn btn-secondary">← Volver al Catálogo</a>
+    
+    @if (User.Identity.IsAuthenticated)
+    {
+        <a href="@Url.Action("AgendarVisita", "Visitas", new { inmuebleId = Model.Id })" 
+           class="btn btn-primary">📅 Agendar Visita</a>
+        
+        @if (!ViewBag.TieneReservaActiva)
+        {
+            <form asp-action="Reservar" asp-controller="Reservas" method="post" style="display:inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="inmuebleId" value="@Model.Id" />
+                <button type="submit" class="btn btn-success">✅ Reservar Ahora (48h)</button>
+            </form>
+        }
+        else
+        {
+            <button class="btn btn-secondary" disabled>✅ Ya Reservado</button>
+        }
+    }
+    else
+    {
+        <a href="@Url.Action("Login", "Account")" class="btn btn-warning">🔐 Iniciar Sesión para Reservar</a>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success mt-3">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mt-3">@TempData["Error"]</div>
+}
+
 <div class="row">
     <div class="col-md-6">
         <dl class="row">

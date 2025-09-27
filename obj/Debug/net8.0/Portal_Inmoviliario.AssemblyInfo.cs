@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Portal_Inmoviliario")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+15b585374801d0667cd55cd7ff563abc601247ee")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d61d0c21da8169244271f6328f80d0966e51fdb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Portal_Inmoviliario")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Portal_Inmoviliario")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
