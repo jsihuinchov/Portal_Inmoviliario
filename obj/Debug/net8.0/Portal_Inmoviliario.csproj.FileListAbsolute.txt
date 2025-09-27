@@ -168,3 +168,4 @@ C:\Users\Jimena S\Portal_Inmoviliario\obj\Debug\net8.0\refint\Portal_Inmoviliari
 C:\Users\Jimena S\Portal_Inmoviliario\obj\Debug\net8.0\Portal_Inmoviliario.pdb
 C:\Users\Jimena S\Portal_Inmoviliario\obj\Debug\net8.0\Portal_Inmoviliario.genruntimeconfig.cache
 C:\Users\Jimena S\Portal_Inmoviliario\obj\Debug\net8.0\ref\Portal_Inmoviliario.dll
+C:\Users\Jimena S\Portal_Inmoviliario\obj\Debug\net8.0\Portal_Inmoviliario.sourcelink.json
