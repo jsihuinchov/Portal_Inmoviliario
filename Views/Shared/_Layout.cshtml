@@ -26,6 +26,32 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+                    <!-- Después del <ul class="navbar-nav"> -->
+@if (Context.Session.GetInt32("UltimoInmuebleId").HasValue)
+{
+    <li class="nav-item">
+        <a class="nav-link text-info" 
+           href="@Url.Action("Detalle", "Home", new { id = Context.Session.GetInt32("UltimoInmuebleId") })">
+           📍 Volver a @Context.Session.GetString("UltimoInmuebleTitulo")
+        </a>
+    </li>
+}
+
+@if (!string.IsNullOrEmpty(Context.Session.GetString("UltimaCiudad")))
+{
+    <li class="nav-item">
+        <a class="nav-link text-warning" 
+           href="@Url.Action("Index", "Home", new { 
+               ciudad = Context.Session.GetString("UltimaCiudad"),
+               tipo = Context.Session.GetString("UltimoTipo"),
+               precioMin = Context.Session.GetString("UltimoPrecioMin"),
+               precioMax = Context.Session.GetString("UltimoPrecioMax"),
+               dormitorios = Context.Session.GetString("UltimoDormitorios")
+           })">
+           🔄 Últimos Filtros
+        </a>
+    </li>
+}
                     <partial name="_LoginPartial" />
                 </div>
             </div>
