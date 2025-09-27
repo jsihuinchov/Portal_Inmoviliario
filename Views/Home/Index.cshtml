@@ -1,8 +1,102 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<Portal_Inmoviliario.Models.Inmueble>
+
+@{
+    ViewData["Title"] = "Catálogo de Inmuebles";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h2>Catálogo de Inmuebles</h2>
+
+<!-- Formulario de Filtros -->
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label class="form-label">Ciudad</label>
+        <input type="text" name="ciudad" value="@ViewBag.CiudadFiltro" class="form-control" placeholder="Ej: Bogotá">
+    </div>
+    
+    <div class="col-md-2">
+        <label class="form-label">Tipo</label>
+        <select name="tipo" class="form-select">
+            <option value="">Todos</option>
+            <option value="0">Departamento</option>
+            <option value="1">Casa</option>
+            <option value="2">Oficina</option>
+            <option value="3">Local</option>
+        </select>
+    </div>
+    
+    <div class="col-md-2">
+        <label class="form-label">Precio Mín</label>
+        <input type="number" name="precioMin" value="@ViewBag.PrecioMinFiltro" class="form-control" min="0">
+        <!-- Quitamos asp-validation-for -->
+    </div>
+    
+    <div class="col-md-2">
+        <label class="form-label">Precio Máx</label>
+        <input type="number" name="precioMax" value="@ViewBag.PrecioMaxFiltro" class="form-control" min="0">
+        <!-- Quitamos asp-validation-for -->
+    </div>
+    
+    <div class="col-md-2">
+        <label class="form-label">Dormitorios ≥</label>
+        <input type="number" name="dormitorios" value="@ViewBag.DormitoriosFiltro" class="form-control" min="0" max="10">
+    </div>
+    
+    <div class="col-md-1 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+    </div>
+</form>
+
+<!-- Validation Summary mostrará todos los errores -->
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<!-- Listado de Inmuebles -->
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">@item.Titulo</h5>
+                    <p class="card-text">
+                        <strong>@item.Ciudad</strong> - @item.Tipo<br>
+                        🛌 @item.Dormitorios dorm. · 🚿 @item.Banos baños · 📏 @item.MetrosCuadrados m²<br>
+                        <span class="text-success fw-bold">$@item.Precio.ToString("N0")</span>
+                    </p>
+                    <a href="@Url.Action("Detalle", new { id = item.Id })" class="btn btn-success">Ver Detalles</a>
+                </div>
+            </div>
+        </div>
+    }
 </div>
+
+<!-- Paginación -->
+@if (ViewBag.TotalPaginas > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+            {
+                <li class="page-item @(i == ViewBag.PaginaActual ? "active" : "")">
+                    <a class="page-link" 
+                       href="@Url.Action("Catalogo", new { 
+                           ciudad = ViewBag.CiudadFiltro, 
+                           tipo = ViewBag.TipoFiltro,
+                           precioMin = ViewBag.PrecioMinFiltro,
+                           precioMax = ViewBag.PrecioMaxFiltro,
+                           dormitorios = ViewBag.DormitoriosFiltro,
+                           pagina = i 
+                       })">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        // Preseleccionar tipo en el dropdown
+        document.querySelector('select[name="tipo"]').value = '@ViewBag.TipoFiltro';
+    </script>
+}
